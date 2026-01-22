@@ -89,20 +89,22 @@ Resume {idx + 1} ({result[0].metadata.get('row_index', 'N/A')}):
 
 lf_resume_search = lf.get_prompt("resume_search_agent")
 
-system_prompt_text = lf_resume_search.prompt
+system_prompt_resume = lf_resume_search.prompt
 
 resume_search_agent = create_agent(
     model=model,
     tools=[search_resume],
-    system_prompt=system_prompt_text
+    system_prompt=system_prompt_resume
 )
 
-lf_skill_analyze = lf.get_prompt("skill_analyze_agent").get_langchain_prompt()
+lf_skill_analyze = lf.get_prompt("skill_analyze_agent")
+
+system_prompt_skill = lf_skill_analyze.prompt
 
 skill_analyze_agent = create_agent(
     model=model,
     tools=[search_resume_skill],
-    system_prompt=lf_skill_analyze
+    system_prompt=system_prompt_skill
 )
 
 @tool(
@@ -135,10 +137,11 @@ def skill_analyze(query: str, history: str) -> str:
     }, config={"callbacks": [langfuse_handler]})
     return result["messages"][-1].text
 
-lf_supervisor = lf.get_prompt("supervisor_agent").get_langchain_prompt()
+lf_supervisor = lf.get_prompt("supervisor_agent")
+system_prompt_supervisor = lf_supervisor.prompt
 # supervisor
 supervisor_agent = create_agent(
     model=model,
-    tools=[search_resume, search_resume_skill],
-    system_prompt=lf_supervisor
+    tools=[resume_search, skill_analyze],
+    system_prompt=system_prompt_supervisor
 )
