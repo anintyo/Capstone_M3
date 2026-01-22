@@ -87,12 +87,14 @@ Resume {idx + 1} ({result[0].metadata.get('row_index', 'N/A')}):
         return context
     return "No relevant documents found."
 
-lf_resume_search = lf.get_prompt("resume_search_agent").get_langchain_prompt()
+lf_resume_search = lf.get_prompt("resume_search_agent")
+
+system_prompt_text = lf_resume_search.prompt
 
 resume_search_agent = create_agent(
     model=model,
     tools=[search_resume],
-    system_prompt=lf_resume_search
+    system_prompt=system_prompt_text
 )
 
 lf_skill_analyze = lf.get_prompt("skill_analyze_agent").get_langchain_prompt()
