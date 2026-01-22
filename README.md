@@ -7,7 +7,7 @@
 
 ## Running Agent
 
-`poetry run streamlit src/agent_st/simulation.py`
+`poetry run streamlit run src/agent_st/simulation.py`
 
 ## Flow
 
