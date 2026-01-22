@@ -6,6 +6,7 @@ from langfuse.langchain import CallbackHandler
 
 langfuse_handler = CallbackHandler()
 
+#tambah komentar
 def send_chat(question: str, history: str) -> dict:
     result = agent.invoke(
         {"messages": history + [{"role": "user", "content": question}]},
@@ -44,7 +45,7 @@ def send_chat(question: str, history: str) -> dict:
 
 st.title("Chatbot HR ")
 
-# Initialize chat history
+# Initialize chat history message
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
