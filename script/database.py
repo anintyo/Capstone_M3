@@ -26,10 +26,22 @@ embeddings = OpenAIEmbeddings(
     openai_api_key=os.getenv("OPENAI_API_KEY")
 )
 
-def load_data(excel_path: str, limit=1) -> list[Document]:
-    logging.info(f"Loading data from {excel_path} with limit {limit}...")
+def load_data(excel_path: str, limit=None) -> list[Document]:
+    """Load data from Excel file.
+    
+    Args:
+        excel_path: Path to Excel file
+        limit: Number of rows to load. If None, load all data.
+    """
+    logging.info(f"Loading data from {excel_path}...")
     df = pd.read_excel(excel_path)
-    df = df.head(limit)
+    
+    # Apply limit only if specified
+    if limit is not None:
+        df = df.head(limit)
+        logging.info(f"Limited to {limit} rows")
+    else:
+        logging.info(f"Loading all {len(df)} rows")
 
     documents = []
     
@@ -51,7 +63,9 @@ def load_data(excel_path: str, limit=1) -> list[Document]:
     return documents
 
 def main():
-    documents = load_data('dataset/dataset.xlsx', limit=100)
+    # Load all data by setting limit=None
+    # For testing with smaller dataset, set limit=100
+    documents = load_data('dataset/dataset.xlsx', limit=None)
 
     collections = qdrant_client.get_collections().collections
     collection_names = [col.name for col in collections]
