@@ -13,9 +13,9 @@ Sistem ini memiliki **4 fitur utama**:
 
 ## 🏗️ Flow
 
-```
-![Flow diagram agent](flow.png)
-```
+<p align="center">
+  <img src="flow.png"  width="100%">
+</p>
 
 ## 🚀 Quick Start
 
